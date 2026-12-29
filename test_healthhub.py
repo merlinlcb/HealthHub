@@ -620,6 +620,9 @@ class HubTest(unittest.TestCase):
         self.call("POST", "/api/notes/save", {"id": n, "title": "x"}, tok, expect=404)
         self.call("POST", "/api/notes/delete", {"id": "abc"}, tok, expect=400)
 
+    def test_healthz_body(self):
+        self.assertEqual(self.call("GET", "/healthz"), {"ok": True, "version": healthhub.VERSION})
+
     def test_bad_requests(self):
         self.call("GET", "/nope", expect=404)
         self.call("GET", "/healthz")
